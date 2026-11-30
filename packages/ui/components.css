@@ -133,6 +133,9 @@
 }
 
 .an-button--primary {
+  min-height: 32px;
+  padding: 0 var(--an-space-4);
+  border-radius: var(--an-radius-lg);
   border-color: var(--an-accent);
   background: var(--an-accent);
   color: var(--an-on-accent);

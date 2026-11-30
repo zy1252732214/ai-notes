@@ -1999,9 +1999,9 @@ button:disabled {
 
 .settings-shell {
   display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  gap: var(--an-space-4);
-  align-items: stretch;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
 }
 
 .settings-nav {
@@ -2009,12 +2009,16 @@ button:disabled {
   flex-direction: column;
   align-items: stretch;
   gap: var(--an-space-1);
+  padding-top: 2px;
 }
 
 .settings-nav button {
+  display: flex;
+  align-items: center;
+  gap: var(--an-space-2);
   height: 36px;
   margin: 0;
-  padding: 0 var(--an-space-3);
+  padding: 0 10px;
   border: 0;
   border-radius: var(--an-radius-md);
   background: none;
@@ -2024,6 +2028,12 @@ button:disabled {
   line-height: var(--an-line-ui);
   text-align: left;
   cursor: pointer;
+}
+
+.settings-nav button svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
 }
 
 .settings-nav button:hover {
@@ -2045,9 +2055,37 @@ button:disabled {
   outline-offset: 2px;
 }
 
+.settings-pane {
+  min-width: 0;
+}
+
+.settings-privacy {
+  margin: 0 0 12px;
+  color: var(--an-text-secondary);
+  font-size: var(--an-font-size-small);
+  line-height: 18px;
+}
+
+.settings-stage {
+  display: grid;
+}
+
+.settings-stack {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.settings-stack.is-off {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .settings-card {
-  min-height: 528px;
-  padding: var(--an-space-2) var(--an-space-4) var(--an-space-4);
+  flex: 0 0 auto;
+  padding: 4px 20px 16px;
   border: 1px solid var(--an-border-subtle);
   border-radius: var(--an-radius-xl);
   background: var(--an-bg-elevated);
@@ -2076,13 +2114,14 @@ button:disabled {
 
 .ai-settings .an-settings {
   border-bottom: 0;
-  padding: var(--an-space-4) 0 0;
-  gap: var(--an-space-2);
+  padding: 16px 0 0;
+  gap: 4px;
 }
 
 .settings-key-line {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: var(--an-space-2);
   width: 100%;
 }
@@ -2093,11 +2132,13 @@ button:disabled {
 }
 
 .settings-key-line .an-button {
-  flex: 0 0 auto;
+  align-self: flex-start;
 }
 
 .ai-settings .an-settings__label {
-  font-weight: var(--an-font-weight-ui);
+  font-size: var(--an-font-size-ui);
+  line-height: var(--an-line-ui);
+  font-weight: var(--an-font-weight-h3);
   color: var(--an-text-primary);
 }
 
@@ -2121,5 +2162,27 @@ button:disabled {
 }
 
 .ai-settings .an-settings__description {
+  max-width: 46em;
   color: var(--an-text-secondary);
+  font-size: var(--an-font-size-small);
+  line-height: 18px;
+}
+
+[data-theme='dark'] .an-button--primary,
+[data-theme='dark'] .button.primary {
+  border-color: color-mix(in srgb, var(--an-accent) 72%, var(--an-bg-recess));
+}
+
+[data-theme='dark'] .an-button--primary:hover:not(:disabled),
+[data-theme='dark'] .button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--an-accent) 90%, var(--an-bg-recess));
+  border-color: color-mix(in srgb, var(--an-accent) 64%, var(--an-bg-recess));
+  color: var(--an-on-accent);
+}
+
+[data-theme='dark'] .an-button--primary:active:not(:disabled),
+[data-theme='dark'] .button.primary:active:not(:disabled) {
+  background: color-mix(in srgb, var(--an-accent) 68%, var(--an-bg-recess));
+  border-color: color-mix(in srgb, var(--an-accent) 48%, var(--an-bg-recess));
+  color: var(--an-on-accent);
 }
