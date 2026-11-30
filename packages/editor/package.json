@@ -38,16 +38,16 @@
   },
   "dependencies": {
     "@ai-notes/core": "workspace:*",
-    "@codemirror/commands": "^6.8.1",
+    "@codemirror/commands": "^6.11.2",
     "@codemirror/lang-markdown": "^6.3.3",
     "@codemirror/language": "^6.11.2",
     "@codemirror/state": "^6.5.2",
-    "@codemirror/view": "^6.38.1",
+    "@codemirror/view": "^6.44.2",
     "@lezer/highlight": "^1.2.1",
     "react": "^19.1.1"
   },
   "devDependencies": {
-    "@types/react": "^19.1.12",
+    "@types/react": "^19.3.3",
     "eslint": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
