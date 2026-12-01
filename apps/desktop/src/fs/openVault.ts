@@ -19,10 +19,7 @@ export async function openFolderVault(): Promise<OpenedVault | null> {
       title: '选择笔记文件夹',
     });
     if (selected === null || Array.isArray(selected)) return null;
-    return {
-      vault: new Vault(folderName(selected), new TauriVaultFileSystem(selected), selected),
-      plugins: new TauriPluginStorage(selected),
-    };
+    return openVaultRoot(selected);
   }
 
   const picker = (
@@ -47,4 +44,12 @@ export async function openFolderVault(): Promise<OpenedVault | null> {
     if (error instanceof DOMException && error.name === 'AbortError') return null;
     throw error;
   }
+}
+
+/** 用上次记住的文件夹路径重新打开库。路径是否存在由后续读取检查。 */
+export function openVaultRoot(root: string): OpenedVault {
+  return {
+    vault: new Vault(folderName(root), new TauriVaultFileSystem(root), root),
+    plugins: new TauriPluginStorage(root),
+  };
 }

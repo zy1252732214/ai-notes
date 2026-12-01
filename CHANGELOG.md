@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-Not a release. The app version in the tree is still 0.1.0, and no new tag has been published. This section is what has landed on `main` since 0.1.0, plus the workbench and settings changes that are in the open pull request.
+Not a release. The app version in the tree is still 0.1.0, and no new tag has been published. This section is what has landed on `main` since 0.1.0.
 
 ### Changed
 
@@ -18,6 +18,7 @@ Not a release. The app version in the tree is still 0.1.0, and no new tag has be
 
 ### Fixed
 
+- Quitting the desktop app and starting it again reopens the last local folder and the note that was open. A fresh profile still shows the first-run picker. The in-memory sample vault is not restored.
 - Clearing the API key on the current provider removes only that stored key and keeps the base URL and model. Cancel does not delete a saved key. An empty key blocks chat before a request is sent, and does not reuse an older key or send an empty `Authorization` header.
 - Plugin `console.log` lines are a short neutral notice. A failed write still stays on the error banner, and a later successful save clears it (#40).
 - With no embedding model, Chinese questions that do not match a note phrase still search a bounded set of overlapping bigrams. An exact phrase hit stays first and no longer hides a related note (#41).
