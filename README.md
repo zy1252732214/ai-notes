@@ -8,7 +8,7 @@ Local-first Markdown notes: the files stay in a folder you choose, and answers c
 [![release](https://img.shields.io/badge/release-not%20published%20yet-lightgrey)](https://github.com/zy1252732214/ai-notes/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-![Open the sample vault, add a wikilink, search, and ask. The answer lists the notes it used.](docs/assets/demo.gif)
+![Open the sample vault, read a note, search, and open Q&A beside the editor. Q&A stays closed until you open it. This clip does not call a model.](docs/assets/demo.gif)
 
 [Same demo as video](docs/assets/demo.mp4)
 
@@ -20,7 +20,7 @@ No desktop build is published yet. After a `v*` tag is pushed and that draft Rel
 
 If this is useful, a [star](https://github.com/zy1252732214/ai-notes) helps other people find it. An issue helps more.
 
-The interface is in Chinese today. The GIF is the in-memory sample vault in the browser preview.
+The interface is in Chinese today. The GIF is the in-memory sample vault in the browser preview. It does not show a model reply.
 
 ## Features
 
@@ -116,9 +116,9 @@ OLLAMA_ORIGINS=http://localhost:1420,http://tauri.localhost ollama serve
 ollama pull llama3.2
 ```
 
-On that first launch, if Ollama is already reachable at `http://127.0.0.1:11434` and can list local models (`GET /api/tags`), the welcome fills **模型设置** for you: provider Ollama, that address, an empty API key, and one installed chat model. It prefers smaller common models such as `llama3.2`, `llama3.1`, or Qwen, and it will not pick an embedding model as the chat model. If `nomic-embed-text` is installed, the screen suggests it for embeddings but leaves that field empty, so search stays keyword-only until you opt in. Nothing is downloaded — the app never runs `ollama pull`. If Ollama is not reachable, the sample vault and the editor still open; the screen only says to run `ollama serve`, and that the browser preview needs `OLLAMA_ORIGINS`. Settings you have already saved are left untouched, and the probe is skipped.
+On that first launch, if Ollama is already reachable at `http://127.0.0.1:11434` and can list local models (`GET /api/tags`), the welcome fills the **模型** section of **设置** for you: provider Ollama, that address, an empty API key, and one installed chat model. It prefers smaller common models such as `llama3.2`, `llama3.1`, or Qwen, and it will not pick an embedding model as the chat model. If `nomic-embed-text` is installed, the screen suggests it for embeddings but leaves that field empty, so search stays keyword-only until you opt in. Nothing is downloaded — the app never runs `ollama pull`. If Ollama is not reachable, the sample vault and the editor still open; the screen only says to run `ollama serve`, and that the browser preview needs `OLLAMA_ORIGINS`. Settings you have already saved are left untouched, and the probe is skipped.
 
-You can also open **模型设置** yourself:
+You can also open **设置** yourself:
 
 | Field    | Value                                                                                |
 | -------- | ------------------------------------------------------------------------------------ |
@@ -128,7 +128,9 @@ You can also open **模型设置** yourself:
 | API Key  | leave empty                                                                          |
 | 嵌入模型 | empty for keyword search, or `nomic-embed-text` after `ollama pull nomic-embed-text` |
 
-Save, open a note, and ask in the **问答** panel. If the browser blocks the request, the console shows the `Origin` Ollama refused. Add that origin to `OLLAMA_ORIGINS`. A `*` value works on your own machine and should not be left on a shared one.
+**问答** is not on screen until a vault is open. After you open a note it stays closed; the top-bar **问答** control puts it in a column beside the editor, and it does not cover the note. Save, then ask there. If the browser blocks the request, the console shows the `Origin` Ollama refused. Add that origin to `OLLAMA_ORIGINS`. A `*` value works on your own machine and should not be left on a shared one.
+
+**设置** has two sections, **外观** and **模型**. You can save a theme with no API key. Cancel drops an unsaved theme preview. On the current provider, leave the key empty and save to remove only that stored key; the base URL and model stay. Cancel does not delete a saved key. With an empty key, chat stops before any request and does not send an empty `Authorization` header or reuse an old key.
 
 An OpenAI-compatible API uses the same dialog: provider **OpenAI 兼容**, base URL ending in `/v1` (the default is `https://api.openai.com/v1`), a model name, and an API key. On the desktop that key goes to the system keychain.
 
