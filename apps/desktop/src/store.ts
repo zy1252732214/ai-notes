@@ -25,6 +25,7 @@ import {
 } from './cards/library';
 import { cursorFromOffset } from './editor/position';
 import { rememberVaultOpened } from './onboarding/guide';
+import { rememberVaultSession } from './session/vaultSession';
 import { INFO_NOTICE_MS, nextNotice, toneForPluginLog } from './notices';
 import { pluginController } from './plugins/controller';
 import { ensureHelloNotes } from './plugins/example';
@@ -103,7 +104,11 @@ interface AppState {
   setBanner: (banner: string | null, tone?: 'danger' | 'info') => void;
   openDialog: (dialog: DialogRequest) => void;
   closeDialog: () => void;
-  openVault: (vault: Vault, plugins?: PluginStorage) => Promise<void>;
+  openVault: (
+    vault: Vault,
+    plugins?: PluginStorage,
+    options?: { note?: string | null },
+  ) => Promise<void>;
   openSampleVault: () => Promise<void>;
   refreshTree: () => Promise<void>;
   toggleExpanded: (path: string) => void;
@@ -149,6 +154,12 @@ function rememberTheme(mode: ThemeMode) {
   } catch {
     // 记不住主题时，这次会话里的选择仍然生效。
   }
+}
+
+function rememberOpenLocation(note: string | null) {
+  const root = useAppStore.getState().vault?.root;
+  if (!root) return;
+  rememberVaultSession({ root, note });
 }
 
 function disposeSavers() {
@@ -294,6 +305,31 @@ async function runRefresh() {
 function attachWatch(vault: Vault) {
   stopWatch?.();
   stopWatch = vault.watch(() => scheduleRefresh());
+}
+
+function abandonOpenedVault(): void {
+  stopWatch?.();
+  stopWatch = null;
+  disposeSavers();
+  saveFailureMessage = null;
+  pluginController.detach();
+  closeNoteIndex();
+  if (refreshTimer) clearTimeout(refreshTimer);
+  useAppStore.setState({
+    vault: null,
+    tree: [],
+    expanded: {},
+    tabs: [],
+    activePath: null,
+    selectedDirectory: '',
+    filter: '',
+    saveError: null,
+    reveal: null,
+    reviewOpen: false,
+    composer: null,
+    editorSelection: null,
+    dueCount: 0,
+  });
 }
 
 async function flushAffected(path: string) {
@@ -455,7 +491,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   openDialog: (dialog) => set({ dialog, commandOpen: false }),
   closeDialog: () => set({ dialog: null }),
 
-  openVault: async (vault, plugins) => {
+  openVault: async (vault, plugins, options) => {
     rememberVaultOpened();
     stopWatch?.();
     stopWatch = null;
@@ -489,7 +525,12 @@ export const useAppStore = create<AppState>((set, get) => ({
       dueCount: 0,
       vaultEpoch: get().vaultEpoch + 1,
     });
-    await get().refreshTree();
+    try {
+      await get().refreshTree();
+    } catch (error) {
+      if (get().vault === vault) abandonOpenedVault();
+      throw error;
+    }
     try {
       await openNoteIndex(vault);
       set((state) => ({ indexRevision: state.indexRevision + 1 }));
@@ -513,8 +554,18 @@ export const useAppStore = create<AppState>((set, get) => ({
       });
     }
     const tree = get().tree;
+    const requested = options?.note;
+    if (requested && findNode(tree, requested)?.kind === 'file') {
+      await get().openNote(requested);
+      return;
+    }
+    if (options && options.note === null) {
+      rememberOpenLocation(null);
+      return;
+    }
     const initial = findByName(tree, '欢迎.md') ?? firstFile(tree);
     if (initial) await get().openNote(initial);
+    else rememberOpenLocation(null);
   },
 
   openSampleVault: async () => {
@@ -551,6 +602,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         const tabs = state.tabs.filter((item) => item.path !== activePath);
         return { tabs, activePath: tabs.at(-1)?.path ?? null };
       });
+      rememberOpenLocation(get().activePath);
     }
   },
 
@@ -576,6 +628,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         editorSelection: null,
         cursor: at ? cursorFromOffset(existing.content, at.from) : { line: 1, column: 1 },
       }));
+      rememberOpenLocation(path);
       pluginController.emit({ type: 'note:opened', path });
       return;
     }
@@ -589,6 +642,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       editorSelection: null,
       cursor: at ? cursorFromOffset(content, at.from) : { line: 1, column: 1 },
     }));
+    rememberOpenLocation(path);
     pluginController.emit({ type: 'note:opened', path });
   },
 
@@ -614,6 +668,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       const activePath = state.activePath === path ? (tabs.at(-1)?.path ?? null) : state.activePath;
       return { tabs, activePath, saveError: null };
     });
+    rememberOpenLocation(get().activePath);
   },
 
   updateContent: (path, content) => {
@@ -717,6 +772,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         : '',
       expanded: remapExpanded(state.expanded, path, target),
     }));
+    rememberOpenLocation(get().activePath);
     await get().refreshTree();
     await get().refreshDueCount();
   },
@@ -748,6 +804,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         selectedDirectory: directoryGone ? parentVaultPath(path) : state.selectedDirectory,
       };
     });
+    rememberOpenLocation(get().activePath);
     await get().refreshTree();
     await get().refreshDueCount();
   },
@@ -767,6 +824,7 @@ export function adoptCleanTabs(writes: readonly { path: string; content: string 
 export function dropRemovedTabs(paths: readonly string[]): void {
   if (paths.length === 0) return;
   const removed = new Set(paths);
+  const previous = useAppStore.getState().activePath;
   useAppStore.setState((state) => {
     const tabs = state.tabs.filter((tab) => !removed.has(tab.path));
     const activeGone = state.activePath != null && removed.has(state.activePath);
@@ -775,6 +833,8 @@ export function dropRemovedTabs(paths: readonly string[]): void {
       activePath: activeGone ? (tabs.at(-1)?.path ?? null) : state.activePath,
     };
   });
+  const next = useAppStore.getState().activePath;
+  if (next !== previous) rememberOpenLocation(next);
 }
 
 function vaultServices() {

@@ -94,6 +94,8 @@ Desktop window (Linux needs WebKitGTK 4.1):
 pnpm --filter @ai-notes/desktop dev
 ```
 
+Opening a real folder is remembered. The next launch reopens that folder and the note that was active. A new profile still gets the first-run welcome. The sample vault is not restored.
+
 | Action                 | Shortcut                    |
 | ---------------------- | --------------------------- |
 | Save                   | `Ctrl/Cmd+S`                |

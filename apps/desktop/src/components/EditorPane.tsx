@@ -1,15 +1,22 @@
 import { MarkdownEditor } from '@ai-notes/editor';
 import { VaultError } from '@ai-notes/core';
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { openFolderVault } from '../fs/openVault';
+import { openFolderVault, openVaultRoot } from '../fs/openVault';
+import { isTauri } from '../fs/runtime';
 import {
   beginOllamaOnboarding,
   getOnboardingProbe,
   ollamaHint,
   subscribeOnboardingProbe,
-  welcomeMode,
   type WelcomeMode,
 } from '../onboarding/guide';
+import { reopenVaultSession } from '../session/reopen';
+import {
+  editorBootState,
+  launchPlan,
+  type EditorBoot,
+  type LaunchPlan,
+} from '../session/vaultSession';
 import { useAppStore } from '../store';
 import { ReviewView } from './ReviewView';
 import { WelcomeScreen } from './WelcomeScreen';
@@ -33,6 +40,9 @@ export function EditorPane() {
   const vaultEpoch = useAppStore((state) => state.vaultEpoch);
   const setEditorSelection = useAppStore((state) => state.setEditorSelection);
   const jump = reveal && active && reveal.path === active.path ? reveal : null;
+  const [phase, setPhase] = useState<EditorBoot>(() =>
+    editorBootState(currentLaunchPlan(), isTauri()),
+  );
 
   const openFolder = async () => {
     try {
@@ -44,6 +54,35 @@ export function EditorPane() {
       setBanner(message);
     }
   };
+
+  useEffect(() => {
+    if (phase !== 'restore') return;
+    const plan = currentLaunchPlan();
+    if (plan.kind !== 'restore') {
+      setPhase('library');
+      return;
+    }
+    let alive = true;
+    void reopenVaultSession(plan, (root) => Promise.resolve(openVaultRoot(root))).then((opened) => {
+      if (!alive) return;
+      if (opened) return;
+      setPhase('library');
+      setBanner('找不到上次打开的笔记库。请重新选择文件夹。');
+    });
+    return () => {
+      alive = false;
+    };
+  }, [phase, setBanner]);
+
+  const welcome =
+    phase === 'restore' ? (
+      <div className="empty-state">
+        <h1>正在打开上次的笔记库</h1>
+        <p>正在回到退出前的文件夹和笔记。</p>
+      </div>
+    ) : (
+      <LibraryWelcome mode={phase} onOpenFolder={() => void openFolder()} />
+    );
 
   return (
     <main className="editor-pane">
@@ -79,17 +118,23 @@ export function EditorPane() {
           </button>
         </div>
       ) : (
-        <LibraryWelcome onOpenFolder={() => void openFolder()} />
+        welcome
       )}
     </main>
   );
 }
 
-function LibraryWelcome({ onOpenFolder }: { onOpenFolder: () => void }) {
+function currentLaunchPlan(): LaunchPlan {
+  if (typeof localStorage === 'undefined') return { kind: 'welcome', mode: 'first-run' };
+  try {
+    return launchPlan(localStorage);
+  } catch {
+    return { kind: 'welcome', mode: 'first-run' };
+  }
+}
+
+function LibraryWelcome({ mode, onOpenFolder }: { mode: WelcomeMode; onOpenFolder: () => void }) {
   const openSampleVault = useAppStore((state) => state.openSampleVault);
-  const [mode] = useState<WelcomeMode>(() =>
-    typeof localStorage === 'undefined' ? 'first-run' : welcomeMode(localStorage),
-  );
   const probe = useSyncExternalStore(
     subscribeOnboardingProbe,
     getOnboardingProbe,
