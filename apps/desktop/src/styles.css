@@ -71,10 +71,10 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--an-space-4);
+  gap: var(--an-space-2);
   min-width: 0;
   min-height: var(--an-topbar-height);
-  padding: 0 var(--an-space-4);
+  padding: 0 var(--an-space-3);
   border-bottom: 1px solid var(--an-border-subtle);
   overflow-x: auto;
   background: var(--an-bg-elevated);
@@ -94,6 +94,7 @@ button:disabled {
 
 .topbar-end {
   justify-content: flex-end;
+  gap: var(--an-space-1);
 }
 
 .vault-name {
@@ -109,7 +110,7 @@ button:disabled {
 .tabs {
   display: flex;
   align-items: center;
-  gap: var(--an-space-1);
+  gap: 2px;
   min-width: 0;
   overflow-x: auto;
   height: auto;
@@ -357,8 +358,8 @@ button:disabled {
   grid-column: 1;
   grid-row: 1;
   flex-direction: column;
-  gap: var(--an-space-2);
-  padding: var(--an-space-2);
+  gap: var(--an-space-1);
+  padding: var(--an-space-2) var(--an-space-2) var(--an-space-2);
   overflow: hidden;
   border: 0;
   border-radius: 0;
@@ -469,8 +470,8 @@ button:disabled {
 .ai-head {
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--an-space-2);
-  padding: var(--an-space-3) var(--an-space-3) 0;
+  gap: var(--an-space-1);
+  padding: var(--an-space-2) var(--an-space-2) 0;
   color: var(--an-text-primary);
   border-bottom: 0;
 }
@@ -482,7 +483,7 @@ button:disabled {
 .ai-status-line {
   flex: 1 0 100%;
   margin: 0;
-  padding: 0 var(--an-space-2) var(--an-space-2);
+  padding: 0 var(--an-space-2) var(--an-space-1);
   color: var(--an-text-secondary);
   font-size: var(--an-font-size-small);
   line-height: var(--an-line-small);
@@ -525,7 +526,8 @@ button:disabled {
   margin-top: auto;
   align-items: stretch;
   flex-direction: column;
-  padding: var(--an-space-3);
+  gap: var(--an-space-2);
+  padding: var(--an-space-2);
   border-top: 1px solid var(--an-border-subtle);
 }
 
@@ -622,8 +624,8 @@ button:disabled {
 .links-pane {
   display: flex;
   flex-direction: column;
-  gap: var(--an-space-3);
-  padding: var(--an-space-4);
+  gap: var(--an-space-2);
+  padding: var(--an-space-3);
   overflow: auto;
 }
 
@@ -850,6 +852,11 @@ button:disabled {
 .tree {
   overflow: auto;
   min-height: 0;
+  margin: 0 -2px;
+}
+
+.tree > .tree-node + .tree-node {
+  margin-top: 2px;
 }
 
 .tree-row {
@@ -857,8 +864,8 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 0;
-  min-height: 32px;
-  margin: 0;
+  min-height: 28px;
+  margin: 0 2px;
   border-radius: var(--an-radius-md);
 }
 
@@ -870,10 +877,16 @@ button:disabled {
 }
 
 .tree-row.is-directory.selected,
-.tree-row.is-directory.selected:hover,
+.tree-row.is-directory.selected:hover {
+  background: transparent;
+  box-shadow: none;
+  color: var(--an-text-primary);
+}
+
 .tree-row.is-file.selected,
 .tree-row.is-file.selected:hover {
   background: var(--an-bg-elevated);
+  box-shadow: inset 0 0 0 1px var(--an-border-control);
   color: var(--an-text-primary);
 }
 
@@ -897,7 +910,7 @@ button:disabled {
 
 .tree-row.is-file,
 .tree-row.is-inventory {
-  min-height: 32px;
+  min-height: 28px;
 }
 
 .tree-row.is-file:not(.is-inventory) .tree-label {
@@ -921,18 +934,19 @@ button:disabled {
 .tree-label {
   display: flex;
   align-items: center;
-  gap: var(--an-space-2);
+  gap: var(--an-space-1);
   min-width: 0;
+  height: 28px;
   flex: 1;
-  padding: 4px 0;
+  padding: 0 6px 0 0;
   text-align: left;
   color: inherit;
 }
 
 .chevron {
   display: inline-flex;
-  width: var(--an-space-6);
-  height: var(--an-space-6);
+  width: var(--an-space-4);
+  height: 28px;
   align-items: center;
   justify-content: center;
   color: var(--an-text-tertiary);
@@ -1125,8 +1139,8 @@ button:disabled {
   display: grid;
   grid-template-columns: minmax(72px, auto) minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--an-space-3);
-  padding: 0 var(--an-space-4);
+  gap: var(--an-space-2);
+  padding: 0 var(--an-space-3);
   color: var(--an-text-tertiary);
   font-size: var(--an-font-size-small);
   line-height: var(--an-line-small);
@@ -1142,7 +1156,7 @@ button:disabled {
 .status-meta {
   display: flex;
   align-items: center;
-  gap: var(--an-space-3);
+  gap: var(--an-space-2);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1278,7 +1292,7 @@ button:disabled {
 }
 
 .ai-tabs {
-  gap: var(--an-space-2);
+  gap: 2px;
   overflow: auto;
 }
 
@@ -1291,7 +1305,7 @@ button:disabled {
   height: 32px;
   border: 0;
   border-radius: var(--an-radius-md);
-  padding: 0 10px;
+  padding: 0 var(--an-space-2);
   color: var(--an-text-secondary);
   background: transparent;
   box-shadow: none;
@@ -1796,7 +1810,7 @@ button:disabled {
   min-width: var(--an-space-8);
   height: var(--an-space-8);
   margin: 0;
-  padding: 0 10px;
+  padding: 0 var(--an-space-2);
   border: 0;
   border-radius: var(--an-radius-md);
   background: transparent;
@@ -1809,7 +1823,7 @@ button:disabled {
 
 .command-trigger {
   height: 32px;
-  min-width: 132px;
+  min-width: 112px;
   justify-content: flex-start;
   padding: 0 var(--an-space-3);
   border: 1px solid var(--an-border-control);
@@ -1884,15 +1898,15 @@ button:disabled {
 
 .sidebar-tools {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: var(--an-space-1);
-  min-height: 32px;
+  gap: 0;
+  min-height: 28px;
 }
 
 .sidebar-tools .text-cmd {
-  height: 32px;
-  padding: 0 var(--an-space-2);
+  height: 28px;
+  padding: 0 6px;
 }
 
 .sidebar-tools .text-cmd svg {
@@ -1953,7 +1967,7 @@ button:disabled {
 }
 
 .ask-empty-note {
-  margin: var(--an-space-2) 0 0;
+  margin: var(--an-space-1) 0 0;
   color: var(--an-text-tertiary);
   font-size: var(--an-font-size-small);
   line-height: var(--an-line-small);
@@ -2018,8 +2032,8 @@ button:disabled {
 
 .settings-shell {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
 }
 
@@ -2091,7 +2105,7 @@ button:disabled {
   grid-area: 1 / 1;
   flex-direction: column;
   align-items: stretch;
-  gap: 16px;
+  gap: 12px;
 }
 
 .settings-stack.is-off {
@@ -2101,7 +2115,7 @@ button:disabled {
 
 .settings-card {
   flex: 0 0 auto;
-  padding: 4px 20px 16px;
+  padding: 0 16px 12px;
   border: 1px solid var(--an-border-subtle);
   border-radius: var(--an-radius-xl);
   background: var(--an-bg-elevated);
@@ -2130,8 +2144,8 @@ button:disabled {
 
 .ai-settings .an-settings {
   border-bottom: 0;
-  padding: 16px 0 0;
-  gap: 8px;
+  padding: 12px 0 0;
+  gap: 6px;
 }
 
 .ai-settings .an-settings__text {

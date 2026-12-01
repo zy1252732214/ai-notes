@@ -230,7 +230,7 @@ const editorTheme = EditorView.theme({
     maxWidth: 'none',
     width: '100%',
     margin: '0',
-    padding: 'var(--an-space-8) 0 40vh',
+    padding: 'var(--an-space-6) 0 var(--an-space-8)',
     caretColor: 'var(--an-accent)',
     fontSize: 'var(--an-font-size-body)',
     fontFamily: 'var(--an-font-ui)',
@@ -238,7 +238,7 @@ const editorTheme = EditorView.theme({
   '.cm-line': {
     padding: '0',
     fontSize: 'var(--an-font-size-body)',
-    lineHeight: 'var(--an-line-body)',
+    lineHeight: '28px',
   },
   '.cm-line.cm-heading-1': {
     paddingTop: 'var(--an-space-2)',
@@ -260,7 +260,7 @@ const editorTheme = EditorView.theme({
   },
   '.cm-line.cm-code-line': {
     backgroundColor: 'var(--an-bg-subtle)',
-    borderRadius: '0',
+    borderRadius: 'var(--an-radius-sm)',
     fontFamily: 'var(--an-font-code)',
     fontSize: 'var(--an-font-size-code)',
     lineHeight: 'var(--an-line-code)',
