@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+Not a release. The app version in the tree is still 0.1.0, and no new tag has been published. This section is what has landed on `main` since 0.1.0, plus the workbench and settings changes that are in the open pull request.
+
+### Changed
+
+- The workbench uses a neutral gray surface. Light primary buttons are near-black. Dark primary buttons are near-white. There is no warm-paper palette and no accent glow.
+- Settings is a dialog with a left nav, 外观 and 模型, and cards that hug their content. A theme can be saved with no API key. Theme preview is not kept if you cancel.
+- Q&A is hidden until a vault is open. After that it stays closed until the top-bar control opens it as a column beside the editor. It does not cover the note.
+- The editor is still a Markdown source view. In that view the body line height is 28px, and headings are 22px, 18px, and 16px. The design tokens keep a 16px / 32px body and larger heading sizes for the rest of the UI.
+- Leaving the embedding model empty keeps search on full text and does not call an embeddings endpoint.
+
+### Fixed
+
+- Clearing the API key on the current provider removes only that stored key and keeps the base URL and model. Cancel does not delete a saved key. An empty key blocks chat before a request is sent, and does not reuse an older key or send an empty `Authorization` header.
+- Plugin `console.log` lines are a short neutral notice. A failed write still stays on the error banner, and a later successful save clears it (#40).
+- With no embedding model, Chinese questions that do not match a note phrase still search a bounded set of overlapping bigrams. An exact phrase hit stays first and no longer hides a related note (#41).
+- Citation cards follow paths the answer named in this turn's sources. The answer text is not rewritten. A stream that ends without the protocol's done mark is marked incomplete, and the text already received is kept (#42).
+- If there is no open note and retrieval returns nothing, the model is not called (#43).
+
 ## [0.1.0] - 2026-11-10
 
 First cut of the local-first notebook. Notes are Markdown files in a folder you choose. The desktop shell is Tauri 2, the editor is CodeMirror 6, and the index is SQLite.

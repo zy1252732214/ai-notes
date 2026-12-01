@@ -55,6 +55,6 @@ Checked against `main` after #35 (selection contrast) and #36 (sqlite-vec 0.1.6 
 
 ## 图片
 
-`docs/assets/demo.gif` 来自仓库里的 `docs/assets/demo.mp4`：裁掉开头的空白帧，拉到 12.5 秒，缩到 960×600，用 ffmpeg 调色板编码（`palettegen` / `paletteuse`，10 fps，无限循环）。大约 1.2 MB。两份 README 顶部用这张动图，mp4 链接保留。
+`docs/assets/demo.gif` 来自仓库里的 `docs/assets/demo.mp4`：当前界面的浏览器预览，约 12 秒，缩到 960×600，用 ffmpeg 调色板编码（`palettegen` / `paletteuse`，10 fps，无限循环）。大约 0.3 MB。两份 README 顶部用这张动图，mp4 链接保留。这段没有调用模型。
 
-`docs/assets/social-preview.png` 是 1280×640。底是暖纸 `#fbfaf8`，强调色是墨绿 `#3c6e62`，右侧是现成的 `sample-vault.png`，不是另画的界面。GitHub 不会自动用仓库里的这张图。需要仓库所有者在 Settings → General → Social preview 里手动上传。见 [checklist.md](checklist.md)。
+`docs/assets/social-preview.png` 是 1280×640，从当前界面的 `sample-vault.png` 裁出，不是另画的暖纸稿。GitHub 不会自动用仓库里的这张图。需要仓库所有者在 Settings → General → Social preview 里手动上传。见 [checklist.md](checklist.md)。

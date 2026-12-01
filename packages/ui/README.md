@@ -27,9 +27,9 @@ document.body.style.color = cssVar(cssVarNames.color.textPrimary);
 import { Button, Dialog, ToastProvider, useToast } from '@ai-notes/ui';
 ```
 
-只引用令牌的页面可以继续单独引入 `tokens.css`。用到组件时引入 `components.css` 即可，不必再引一次令牌。悬停和遮罩用 `color-mix` 从已有变量派生，不新增颜色。1px 边框是分隔线，不是间距令牌。
+只引用令牌的页面可以继续单独引入 `tokens.css`。用到组件时引入 `components.css` 即可，不必再引一次令牌。悬停和遮罩用 `color-mix` 从已有变量派生，不新增颜色。控件边界用 `--an-border-control`，纯分隔线才用 `--an-border-subtle`。1px 边框不是间距令牌。
 
-图标由调用方传入。沿用 Lucide，线宽 1.5，尺寸 16 或 20。`IconButton` 的 `label` 会写成 `aria-label`。
+图标由调用方传入。桌面壳沿用 Lucide，线宽 1.75，顶栏 14px，侧栏和设置导航 16px。`IconButton` 的 `label` 会写成 `aria-label`。
 
 | 组件               | 做什么                                                                 |
 | ------------------ | ---------------------------------------------------------------------- |
@@ -63,28 +63,29 @@ pnpm --filter @ai-notes/ui-preview dev
 
 插件样式必须使用这些 `--an-*` 变量，禁止写死颜色（十六进制、`rgb` / `hsl`、具名颜色都不行）。字号、字重、间距、圆角、布局宽度同样走令牌。这样深浅色切换和以后的主题调整才会一起生效。
 
-图标沿用 Lucide，线宽 1.5px，尺寸用 16px 和 20px 两档。
+图标沿用 Lucide。桌面壳的线宽是 1.75，尺寸是 14px 或 16px。
 
 ## 颜色
 
 | 变量                  | 用途                           | 浅色      | 深色      |
 | --------------------- | ------------------------------ | --------- | --------- |
-| `--an-bg-base`        | 编辑区背景                     | `#fbfaf8` | `#1c1b19` |
-| `--an-bg-subtle`      | 侧栏、面板背景                 | `#f3f1ec` | `#242320` |
-| `--an-bg-elevated`    | 弹窗、浮条、命令面板           | `#fffcf9` | `#2c2b28` |
-| `--an-text-primary`   | 正文、标题                     | `#1c1917` | `#f4f1ea` |
-| `--an-text-secondary` | 次要说明                       | `#57534e` | `#c4bfb4` |
-| `--an-text-tertiary`  | 占位符、时间戳                 | `#736d61` | `#9b917f` |
-| `--an-border-subtle`  | 分隔线、卡片轮廓               | `#e6e1d8` | `#3a3834` |
-| `--an-border-control` | 输入框、开关、复选框           | `#948a7f` | `#7d7368` |
-| `--an-accent`         | 主按钮、链接、焦点             | `#3c6e62` | `#9dc7b8` |
-| `--an-on-accent`      | 主按钮上的文字                 | `#fbfaf8` | `#14201c` |
-| `--an-ai`             | 与强调色相同，问答不另做品牌色 | `#3c6e62` | `#9dc7b8` |
-| `--an-ai-subtle`      | 引用和回答的浅底               | `#eef3f1` | `#24302c` |
-| `--an-success`        | 同步成功、保存成功             | `#2c7c4a` | `#7dcea0` |
-| `--an-warning`        | 需要注意                       | `#9c6005` | `#e0b15a` |
-| `--an-danger`         | 删除、错误、危险权限           | `#b42318` | `#f0a097` |
-| `--an-selection`      | 编辑器选区                     | `#6e9389` | `#5c7168` |
+| `--an-bg-base`        | 页面底                         | `#f6f6f7` | `#1c1c1e` |
+| `--an-bg-subtle`      | 侧栏、选中标签、代码块底       | `#f1f1f3` | `#232325` |
+| `--an-bg-recess`      | 更深的底，用于按下时混色       | `#e6e6e9` | `#121214` |
+| `--an-bg-elevated`    | 编辑区、弹窗、卡片、输入框     | `#ffffff` | `#2e2e30` |
+| `--an-text-primary`   | 正文、标题、设置标签           | `#1a1a1a` | `#f5f5f7` |
+| `--an-text-secondary` | 次要控件文字                   | `#555555` | `#b0b0b0` |
+| `--an-text-tertiary`  | 说明、占位符、状态栏           | `#666666` | `#9c9c9c` |
+| `--an-border-subtle`  | 分隔线、卡片轮廓               | `#d9d9de` | `#3a3a3d` |
+| `--an-border-control` | 输入框、次要按钮、选中行描边   | `#7e7e7e` | `#848484` |
+| `--an-accent`         | 主按钮、焦点环                 | `#1a1a1a` | `#f5f5f7` |
+| `--an-on-accent`      | 主按钮上的文字                 | `#ffffff` | `#1c1c1e` |
+| `--an-ai`             | 与强调色相同，问答不另做品牌色 | `#1a1a1a` | `#f5f5f7` |
+| `--an-ai-subtle`      | 很淡的回答底色                 | `#f3f3f4` | `#343436` |
+| `--an-success`        | 成功状态用的文字色             | `#0c6b3c` | `#8fd4ae` |
+| `--an-warning`        | 未保存、需要注意               | `#8a5a00` | `#e6c07a` |
+| `--an-danger`         | 删除、错误、危险权限           | `#b42318` | `#f3b2aa` |
+| `--an-selection`      | 编辑器选区                     | `#868686` | `#6e6e73` |
 
 ## 字体
 
@@ -92,17 +93,17 @@ pnpm --filter @ai-notes/ui-preview dev
 
 代码字体 `--an-font-code`：`'JetBrains Mono', 'SF Mono', ui-monospace, 'Sarasa Mono SC', Menlo, Consolas, monospace`。
 
-| 级别  | 字号 | 行高 | 字重 | 用途                 |
-| ----- | ---- | ---- | ---- | -------------------- |
-| H1    | 32px | 40px | 600  | 笔记标题             |
-| H2    | 24px | 32px | 600  | 二级标题             |
-| H3    | 18px | 28px | 600  | 三级标题             |
-| Body  | 16px | 28px | 400  | 笔记正文             |
-| UI    | 14px | 22px | 400  | 侧栏、按钮、菜单     |
-| Small | 12px | 16px | 400  | 状态栏、时间戳、引用 |
-| Code  | 13px | 22px | 400  | 代码块、行内代码     |
+| 级别  | 字号 | 行高 | 字重 | 用途               |
+| ----- | ---- | ---- | ---- | ------------------ |
+| H1    | 40px | 48px | 600  | 令牌里的大标题     |
+| H2    | 28px | 36px | 600  | 令牌里的二级标题   |
+| H3    | 18px | 28px | 600  | 令牌里的三级标题   |
+| Body  | 16px | 32px | 400  | 令牌里的正文       |
+| UI    | 14px | 22px | 400  | 侧栏、按钮、菜单   |
+| Small | 12px | 16px | 400  | 状态栏、说明、引用 |
+| Code  | 13px | 22px | 400  | 代码块、行内代码   |
 
-字号变量是 `--an-font-size-*`，行高是 `--an-line-*`，字重是 `--an-font-weight-*`。`*` 为 `h1`、`h2`、`h3`、`body`、`ui`、`small`、`code`。
+字号变量是 `--an-font-size-*`，行高是 `--an-line-*`，字重是 `--an-font-weight-*`。`*` 为 `h1`、`h2`、`h3`、`body`、`ui`、`small`、`code`。桌面端原文编辑器另把正文行高收成 28px，标题收成 22 / 18 / 16px，见 [设计系统](../../docs/design-system.md)。
 
 ## 间距与圆角
 
@@ -120,14 +121,16 @@ pnpm --filter @ai-notes/ui-preview dev
 | ---------------------------- | ----- | -------------------------- |
 | `--an-topbar-height`         | 48px  | 顶栏高度                   |
 | `--an-statusbar-height`      | 32px  | 状态栏高度                 |
-| `--an-sidebar-width`         | 248px | 左栏默认宽度               |
-| `--an-sidebar-min-width`     | 200px | 左栏可拖下限               |
-| `--an-sidebar-max-width`     | 360px | 左栏可拖上限               |
-| `--an-ai-panel-width`        | 320px | 右侧面板默认宽度           |
-| `--an-ai-panel-min-width`    | 300px | 右侧面板可拖下限           |
-| `--an-ai-panel-max-width`    | 480px | 右侧面板可拖上限           |
-| `--an-editor-max-width`      | 720px | 编辑区正文最大宽度         |
+| `--an-sidebar-width`         | 200px | 令牌里的左栏默认宽度       |
+| `--an-sidebar-min-width`     | 180px | 令牌里的左栏下限           |
+| `--an-sidebar-max-width`     | 320px | 令牌里的左栏上限           |
+| `--an-ai-panel-width`        | 276px | 令牌里的右侧面板默认宽度   |
+| `--an-ai-panel-min-width`    | 240px | 令牌里的右侧面板下限       |
+| `--an-ai-panel-max-width`    | 420px | 令牌里的右侧面板上限       |
+| `--an-editor-max-width`      | 640px | 编辑区正文最大宽度         |
 | `--an-dialog-width`          | 480px | 设置对话框宽度             |
 | `--an-command-palette-width` | 640px | 命令面板宽度               |
 | `--an-command-palette-top`   | 12%   | 命令面板距顶部             |
 | `--an-breakpoint-compact`    | 900px | 窄于此宽度时左右栏改为抽屉 |
+
+当前桌面壳的左栏是固定 240px，问答打开后右侧栏是 360px，设置对话框宽到 760px。这些布局写在 `apps/desktop/src/styles.css`，没有改上表的令牌。

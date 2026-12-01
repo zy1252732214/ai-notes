@@ -8,7 +8,7 @@
 [![release](https://img.shields.io/badge/release-not%20published%20yet-lightgrey)](https://github.com/zy1252732214/ai-notes/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-![打开示例库、写入双链、搜索，并向问答要一条带引用的回答。回答会列出用到的笔记。](docs/assets/demo.gif)
+![打开示例库、看一篇笔记、搜索，再从顶栏打开右侧问答。问答默认关着。这段演示没有调用模型。](docs/assets/demo.gif)
 
 [同一段演示的视频](docs/assets/demo.mp4)
 
@@ -20,7 +20,7 @@
 
 如果这个项目对你有用，可以给[仓库加一颗星](https://github.com/zy1252732214/ai-notes)。比星标更有用的是 Issue。
 
-界面目前是中文。动图是浏览器预览里的内存示例库。
+界面目前是中文。动图是浏览器预览里的内存示例库，里面没有模型回答。
 
 ## 特性
 
@@ -116,9 +116,9 @@ OLLAMA_ORIGINS=http://localhost:1420,http://tauri.localhost ollama serve
 ollama pull llama3.2
 ```
 
-如果这次是第一次使用，并且本机 Ollama 已经在 `http://127.0.0.1:11434` 上、能列出本地模型（`GET /api/tags`），引导会替你填好 **模型设置**：提供方 Ollama、上面的地址、空的 API Key，以及一个已经安装的聊天模型。优先选常见的小模型，例如 `llama3.2`、`llama3.1` 或 Qwen，不会把嵌入模型当成聊天模型。装了 `nomic-embed-text` 时，界面会建议用它做嵌入，但这个字段仍留空，搜索继续只用全文，直到你自己打开。引导不会执行 `ollama pull`，也不会联网下载模型。连不上 Ollama 时，示例库和编辑器照常打开，只提示先运行 `ollama serve`；浏览器预览还要设置 `OLLAMA_ORIGINS`。已经保存过的模型设置不会被覆盖，也不会再去探测。
+如果这次是第一次使用，并且本机 Ollama 已经在 `http://127.0.0.1:11434` 上、能列出本地模型（`GET /api/tags`），引导会替你填好 **设置** 里的 **模型**：提供方 Ollama、上面的地址、空的 API Key，以及一个已经安装的聊天模型。优先选常见的小模型，例如 `llama3.2`、`llama3.1` 或 Qwen，不会把嵌入模型当成聊天模型。装了 `nomic-embed-text` 时，界面会建议用它做嵌入，但这个字段仍留空，搜索继续只用全文，直到你自己打开。引导不会执行 `ollama pull`，也不会联网下载模型。连不上 Ollama 时，示例库和编辑器照常打开，只提示先运行 `ollama serve`；浏览器预览还要设置 `OLLAMA_ORIGINS`。已经保存过的模型设置不会被覆盖，也不会再去探测。
 
-也可以自己打开 **模型设置**：
+也可以自己打开 **设置**：
 
 | 字段     | 值                                                                           |
 | -------- | ---------------------------------------------------------------------------- |
@@ -128,7 +128,9 @@ ollama pull llama3.2
 | API Key  | 留空                                                                         |
 | 嵌入模型 | 留空则只用全文；或先 `ollama pull nomic-embed-text`，再填 `nomic-embed-text` |
 
-保存，打开一篇笔记，在 **问答** 里提问。如果浏览器拦住了请求，控制台里会有被拒绝的 `Origin`，把它加进 `OLLAMA_ORIGINS`。设成 `*` 只适合你自己的机器，不要留在共享环境里。
+没打开笔记库时不显示 **问答**。打开笔记后它默认收起；点顶栏 **问答** 才在编辑区右侧并排展开，不盖住正文。保存后再在那里提问。如果浏览器拦住了请求，控制台里会有被拒绝的 `Origin`，把它加进 `OLLAMA_ORIGINS`。设成 `*` 只适合你自己的机器，不要留在共享环境里。
+
+**设置** 分成 **外观** 和 **模型**。没有 API Key 也可以保存主题。取消不会留下未保存的主题预览。在当前提供方下把密钥留空再保存，只会清掉这一把已保存的密钥，地址和模型还在。取消不会清掉已保存的密钥。密钥为空时，问答在发出请求之前就停住，不会带上空的 `Authorization`，也不会再用旧密钥。
 
 OpenAI 兼容接口用同一个对话框：提供方选 **OpenAI 兼容**，地址以 `/v1` 结尾（默认 `https://api.openai.com/v1`），填模型名和 API Key。桌面端会把这把密钥放进系统钥匙串。
 
