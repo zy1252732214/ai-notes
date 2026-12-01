@@ -129,11 +129,6 @@ export function SettingsDialog() {
             </button>
           </nav>
           <div className="settings-pane">
-            <p className="settings-privacy">
-              {secure
-                ? 'API Key 存在系统钥匙串里。其余设置只在这台设备上，不会写进笔记库。'
-                : '密钥和其余设置只在这台设备上，不会写进笔记库。'}
-            </p>
             <div className="settings-stage">
               <div
                 className={section === 'appearance' ? 'settings-stack' : 'settings-stack is-off'}
@@ -172,7 +167,7 @@ export function SettingsDialog() {
                   <SettingsRow
                     label="提供方"
                     htmlFor="ai-provider"
-                    description="OpenAI 兼容接口，或本机 Ollama。"
+                    description="OpenAI 兼容，或本机 Ollama。"
                   >
                     <Select
                       id="ai-provider"
@@ -212,7 +207,7 @@ export function SettingsDialog() {
                   <SettingsRow
                     label="嵌入模型"
                     htmlFor="ai-embed-model"
-                    description="留空则只用全文检索，不会请求嵌入接口。只提供对话的服务保持留空。"
+                    description="留空则只用全文检索，不会请求嵌入接口。"
                   >
                     <Input
                       id="ai-embed-model"
@@ -236,10 +231,10 @@ export function SettingsDialog() {
                     htmlFor="ai-api-key"
                     description={
                       draft.provider === 'ollama'
-                        ? '本机 Ollama 通常不需要。留空并保存会清除已填写的密钥。'
+                        ? '本机通常不需要。\n留空并保存会清除密钥。取消不会清除。'
                         : secure
-                          ? '存在系统钥匙串里。留空并保存会从钥匙串删掉，接口地址和模型保留。取消不会清除。'
-                          : '只存在本地。留空并保存会清除已保存的密钥，接口地址和模型保留。取消不会清除。'
+                          ? '存在系统钥匙串，不会写进笔记。\n留空并保存会删掉密钥，地址和模型保留。取消不会清除。'
+                          : '只存在这台设备，不会写进笔记。\n留空并保存会清除密钥，地址和模型保留。取消不会清除。'
                     }
                   >
                     <div className="settings-key-line">
@@ -254,7 +249,6 @@ export function SettingsDialog() {
                       />
                       <Button
                         type="button"
-                        size="sm"
                         disabled={!active.apiKey}
                         onClick={() => {
                           setDraft((current) => withoutActiveApiKey(current));

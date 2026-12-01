@@ -2059,13 +2059,6 @@ button:disabled {
   min-width: 0;
 }
 
-.settings-privacy {
-  margin: 0 0 12px;
-  color: var(--an-text-secondary);
-  font-size: var(--an-font-size-small);
-  line-height: 18px;
-}
-
 .settings-stage {
   display: grid;
 }
@@ -2075,7 +2068,7 @@ button:disabled {
   grid-area: 1 / 1;
   flex-direction: column;
   align-items: stretch;
-  gap: 12px;
+  gap: 16px;
 }
 
 .settings-stack.is-off {
@@ -2114,7 +2107,7 @@ button:disabled {
 
 .ai-settings .an-settings {
   border-bottom: 0;
-  padding: 16px 0 0;
+  padding: 20px 0 0;
   gap: 4px;
 }
 
@@ -2133,6 +2126,10 @@ button:disabled {
 
 .settings-key-line .an-button {
   align-self: flex-start;
+  min-height: 32px;
+  padding: 0 var(--an-space-3);
+  border-radius: var(--an-radius-md);
+  border: 1px solid var(--an-border-control);
 }
 
 .ai-settings .an-settings__label {
@@ -2166,6 +2163,7 @@ button:disabled {
   color: var(--an-text-secondary);
   font-size: var(--an-font-size-small);
   line-height: 18px;
+  white-space: pre-line;
 }
 
 [data-theme='dark'] .an-button--primary,
