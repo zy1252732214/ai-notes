@@ -14,7 +14,7 @@ export function StatusBar() {
     dirty: active?.dirty ?? false,
     saveError,
   });
-  const tone = saveError ? 'danger' : active?.dirty ? 'warning' : active ? 'success' : '';
+  const tone = saveError ? 'danger' : active?.dirty ? 'warning' : '';
 
   return (
     <footer className="statusbar">

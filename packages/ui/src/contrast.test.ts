@@ -106,12 +106,14 @@ describe('WCAG 2.1 contrast', () => {
   });
 
   it('keeps the reviewed text, status, and border values', () => {
-    expect(color(light, '--an-text-tertiary')).toBe('#4e4e55');
-    expect(color(dark, '--an-text-tertiary')).toBe('#a3a3a8');
+    expect(color(light, '--an-text-secondary')).toBe('#555555');
+    expect(color(dark, '--an-text-secondary')).toBe('#b0b0b0');
+    expect(color(light, '--an-text-tertiary')).toBe('#666666');
+    expect(color(dark, '--an-text-tertiary')).toBe('#9c9c9c');
     expect(color(light, '--an-success')).toBe('#0c6b3c');
     expect(color(light, '--an-warning')).toBe('#8a5a00');
-    expect(color(light, '--an-border-control')).toBe('#5e5e66');
-    expect(color(dark, '--an-border-control')).toBe('#9a9aa0');
+    expect(color(light, '--an-border-control')).toBe('#7e7e7e');
+    expect(color(dark, '--an-border-control')).toBe('#848484');
     expect(color(light, '--an-border-subtle')).toBe('#d9d9de');
     expect(color(dark, '--an-border-subtle')).toBe('#3a3a3d');
     expect(color(light, '--an-selection')).toBe('#868686');

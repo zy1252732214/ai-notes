@@ -38,7 +38,7 @@ export function Dialog({
         <h2 id={titleId} className="an-dialog__title">
           {title}
         </h2>
-        <IconButton label={closeLabel} size="sm" onClick={onClose}>
+        <IconButton label={closeLabel} onClick={onClose}>
           <UiIcon name="close" />
         </IconButton>
       </header>

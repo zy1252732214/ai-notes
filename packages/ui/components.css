@@ -151,8 +151,8 @@
 }
 
 .an-button--primary:active:not(:disabled) {
-  background: color-mix(in srgb, var(--an-text-primary) 18%, var(--an-accent));
-  border-color: color-mix(in srgb, var(--an-text-primary) 18%, var(--an-accent));
+  background: color-mix(in srgb, var(--an-accent) 72%, var(--an-bg-recess));
+  border-color: color-mix(in srgb, var(--an-accent) 72%, var(--an-bg-recess));
 }
 
 .an-button--secondary:hover:not(:disabled),
@@ -248,11 +248,16 @@
 .an-toast__description,
 .an-dialog__description {
   margin: 0;
-  color: var(--an-text-secondary);
+  color: var(--an-text-tertiary);
   font-family: var(--an-font-ui);
   font-size: var(--an-font-size-small);
   line-height: var(--an-line-small);
   font-weight: var(--an-font-weight-small);
+}
+
+.an-result__snippet,
+.an-chat__source {
+  color: var(--an-text-secondary);
 }
 
 .an-field__error {
@@ -271,7 +276,7 @@
   width: 100%;
   border: 1px solid var(--an-border-control);
   border-radius: var(--an-radius-md);
-  background: var(--an-bg-base);
+  background: var(--an-bg-elevated);
   color: var(--an-text-primary);
   font-family: var(--an-font-ui);
   font-size: var(--an-font-size-ui);
@@ -561,7 +566,8 @@
 .an-dialog__header,
 .an-dialog__footer {
   justify-content: space-between;
-  padding: var(--an-space-3) var(--an-space-4);
+  min-height: 48px;
+  padding: 0 20px;
 }
 
 .an-dialog__header {
@@ -576,14 +582,14 @@
 .an-dialog__title {
   margin: 0;
   font-family: var(--an-font-ui);
-  font-size: var(--an-font-size-h3);
-  line-height: var(--an-line-h3);
+  font-size: var(--an-font-size-ui);
+  line-height: 24px;
   font-weight: var(--an-font-weight-h3);
 }
 
 .an-dialog__description,
 .an-dialog__body {
-  padding: 0 var(--an-space-4);
+  padding: 0 20px;
 }
 
 .an-dialog__description {
